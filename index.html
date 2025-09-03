@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Lộ Trình Tập Gym cho Anh Hùng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #073B4C;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-button.active {
+            color: #118AB2;
+            font-weight: 700;
+        }
+
+        .tab-button.active svg {
+            stroke: #118AB2;
+        }
+
+        .gemini-modal-content h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gemini-modal-content ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+
+        .gemini-modal-content li {
+            margin-bottom: 0.25rem;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #118AB2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#073B4C] text-gray-800">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 md:p-8 pb-24">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-6xl font-black text-white uppercase">Lộ Trình 8 Tuần</h1>
+            <h2 class="text-xl md:text-4xl font-bold gradient-text">Kế hoạch Tối Đa Hóa Cơ Bắp cho Anh Hùng</h2>
+            <p class="text-base text-gray-300 mt-2">Lộ trình dành riêng cho anh Hùng (sinh năm 1999)</p>
+        </header>
+
+        <main>
+            <!-- Tab 1 Content: Lộ Trình -->
+            <div id="tab1" class="tab-content active">
+                <section class="mb-12">
+                    <h3 class="text-3xl font-bold text-center text-white mb-8">Lịch Tập Luyện Hàng Tuần</h3>
+                    <div class="flex flex-wrap justify-center items-center gap-2 text-white text-center">
+                        <div class="bg-[#118AB2] rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 2</p>
+                            <p class="text-sm">Đẩy (Ngực)</p>
+                        </div>
+                        <div class="bg-[#118AB2] rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 3</p>
+                            <p class="text-sm">Kéo (Lưng)</p>
+                        </div>
+                        <div class="bg-[#118AB2] rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 4</p>
+                            <p class="text-sm">Chân & Bụng</p>
+                        </div>
+                        <div class="bg-gray-600 rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 5</p>
+                            <p class="text-sm">Nghỉ</p>
+                        </div>
+                        <div class="bg-[#06D6A0] rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 6</p>
+                            <p class="text-sm">Vai</p>
+                        </div>
+                        <div class="bg-[#06D6A0] rounded-lg p-3 w-28">
+                            <p class="font-bold">Thứ 7</p>
+                            <p class="text-sm">Tay & Bụng</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="mb-12">
+                    <h3 class="text-3xl font-bold text-center text-white mb-8">Phân Tích Chi Tiết Các Buổi Tập</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-2xl shadow-xl p-6">
+                            <h4 class="text-2xl font-bold text-center mb-4">Buổi 1: Đẩy - Ngực & Tay Sau</h4>
+                            <p class="text-center text-gray-600 mb-4">Xây dựng nền tảng sức mạnh và kích thước cho phần
+                                thân trước.</p>
+                            <div class="chart-container"><canvas id="pushDayChart"></canvas></div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6">
+                            <h4 class="text-2xl font-bold text-center mb-4">Buổi 2: Kéo - Lưng & Tay Trước</h4>
+                            <p class="text-center text-gray-600 mb-4">Tập trung phát triển độ rộng và dày của lưng, tạo
+                                vóc dáng chữ V.</p>
+                            <div class="chart-container"><canvas id="pullDayChart"></canvas></div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6">
+                            <h4 class="text-2xl font-bold text-center mb-4">Buổi 3: Chân & Bụng</h4>
+                            <p class="text-center text-gray-600 mb-4">Tăng hormone tăng trưởng tự nhiên, hỗ trợ phát
+                                triển toàn thân.</p>
+                            <div class="chart-container"><canvas id="legDayChart"></canvas></div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6">
+                            <h4 class="text-2xl font-bold text-center mb-4">Buổi 4: Vai & Cầu Vai</h4>
+                            <p class="text-center text-gray-600 mb-4">Chìa khóa cho bờ vai rộng, tròn và mạnh mẽ.</p>
+                            <div class="chart-container"><canvas id="shoulderDayChart"></canvas></div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6 lg:col-span-2">
+                            <h4 class="text-2xl font-bold text-center mb-4">Buổi 5: Tay & Bụng</h4>
+                            <p class="text-center text-gray-600 mb-4">Tăng cường kích thước và độ nét cho bắp tay và cơ
+                                lõi.</p>
+                            <div class="chart-container"><canvas id="armDayChart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab 2 Content: Theo Dõi & Nguyên Tắc -->
+            <div id="tab2" class="tab-content">
+                <section class="mb-12">
+                    <h3 class="text-3xl font-bold text-center text-white mb-8">✨ Trợ Lý AI Cá Nhân</h3>
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <p class="text-center text-gray-600 mb-4">Anh Hùng cảm thấy thế nào hôm nay? Hãy chia sẻ để nhận
+                            lời khuyên từ AI nhé!</p>
+                        <textarea id="userInput"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#118AB2] transition"
+                            rows="3" placeholder="Ví dụ: Hôm nay tôi cảm thấy hơi mệt mỏi..."></textarea>
+                        <button id="getAdviceBtn"
+                            class="mt-4 w-full bg-gradient-to-r from-[#118AB2] to-[#06D6A0] text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-transform transform hover:scale-105">Nhận
+                            Lời Khuyên</button>
+                    </div>
+                </section>
+
+                <section class="mb-12">
+                    <h3 class="text-3xl font-bold text-center text-white mb-8">Theo Dõi Hành Trình 8 Tuần</h3>
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold text-[#118AB2] mb-4 border-b-2 border-[#118AB2] pb-2">Giai
+                                    Đoạn 1: Nền Tảng</h4>
+                                <ul class="space-y-3 mt-4">
+                                    <li class="flex items-center"><input id="week1" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#118AB2] focus:ring-[#118AB2]"><label
+                                            for="week1" class="ml-3 text-lg font-medium text-gray-700">Tuần 1</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week2" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#118AB2] focus:ring-[#118AB2]"><label
+                                            for="week2" class="ml-3 text-lg font-medium text-gray-700">Tuần 2</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week3" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#118AB2] focus:ring-[#118AB2]"><label
+                                            for="week3" class="ml-3 text-lg font-medium text-gray-700">Tuần 3</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week4" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#118AB2] focus:ring-[#118AB2]"><label
+                                            for="week4" class="ml-3 text-lg font-medium text-gray-700">Tuần 4</label>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-[#06D6A0] mb-4 border-b-2 border-[#06D6A0] pb-2">Giai
+                                    Đoạn 2: Tăng Tốc</h4>
+                                <ul class="space-y-3 mt-4">
+                                    <li class="flex items-center"><input id="week5" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#06D6A0] focus:ring-[#06D6A0]"><label
+                                            for="week5" class="ml-3 text-lg font-medium text-gray-700">Tuần 5</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week6" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#06D6A0] focus:ring-[#06D6A0]"><label
+                                            for="week6" class="ml-3 text-lg font-medium text-gray-700">Tuần 6</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week7" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#06D6A0] focus:ring-[#06D6A0]"><label
+                                            for="week7" class="ml-3 text-lg font-medium text-gray-700">Tuần 7</label>
+                                    </li>
+                                    <li class="flex items-center"><input id="week8" type="checkbox"
+                                            class="h-5 w-5 rounded border-gray-300 text-[#06D6A0] focus:ring-[#06D6A0]"><label
+                                            for="week8" class="ml-3 text-lg font-medium text-gray-700">Tuần 8</label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="mb-12">
+                    <h3 class="text-3xl font-bold text-center text-white mb-8">Những Nguyên Tắc Vàng</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl shadow-xl p-6 text-center flex flex-col justify-between">
+                            <div>
+                                <div class="text-5xl mb-4">🍽️</div>
+                                <h4 class="text-xl font-bold text-[#073B4C] mb-2">Dinh Dưỡng (70%)</h4>
+                                <p class="text-gray-600 text-sm">Nạp 120-165g protein và thặng dư 200-300 calo mỗi ngày.
+                                </p>
+                                <div class="chart-container !h-48 mt-4"><canvas id="nutritionChart"></canvas></div>
+                            </div>
+                            <button id="getMealBtn"
+                                class="mt-4 w-full bg-[#118AB2] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#0f7a9d] transition">✨
+                                Gợi ý bữa ăn</button>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6 text-center">
+                            <div class="text-5xl mb-4">💪</div>
+                            <h4 class="text-xl font-bold text-[#073B4C] mb-2">Tăng Tải Tiến Bộ</h4>
+                            <p class="text-gray-600 text-sm">Mỗi tuần, hãy cố gắng nâng nặng hơn một chút hoặc thêm số
+                                lần lặp.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6 text-center">
+                            <div class="text-5xl mb-4">😴</div>
+                            <h4 class="text-xl font-bold text-[#073B4C] mb-2">Phục Hồi Tối Ưu</h4>
+                            <p class="text-gray-600 text-sm">Ngủ đủ 7-8 tiếng mỗi đêm. Cơ bắp phát triển trong lúc bạn
+                                nghỉ ngơi.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="text-center text-gray-400 text-sm mt-12 pb-8">
+            <p>Infographic được tạo dựa trên kế hoạch tập luyện của anh Hùng.</p>
+            <p>Chúc anh kiên trì và đạt được mục tiêu!</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="geminiModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="modalTitle" class="text-xl font-bold text-[#073B4C]"></h3>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <div id="modalBody" class="p-6 overflow-y-auto">
+                <div id="modalLoading" class="flex justify-center items-center py-10">
+                    <div class="loader"></div>
+                </div>
+                <div id="modalContent" class="gemini-modal-content text-gray-700 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm shadow-[0_-2px_10px_rgba(0,0,0,0.1)] z-50">
+        <div class="max-w-7xl mx-auto flex justify-around">
+            <button data-tab="tab1"
+                class="tab-button flex-1 flex flex-col items-center justify-center p-3 text-gray-600 active">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+                <span class="text-xs mt-1">Lộ Trình</span>
+            </button>
+            <button data-tab="tab2"
+                class="tab-button flex-1 flex flex-col items-center justify-center p-3 text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-xs mt-1">Theo Dõi</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const CHART_COLORS = { red: '#FF6B6B', yellow: '#FFD166', green: '#06D6A0', blue: '#118AB2', dark: '#073B4C' };
+            let charts = {};
+
+            const commonChartOptions = {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function (tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            const wrapLabel = (str, maxWidth) => {
+                if (str.length <= maxWidth) return str;
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length > maxWidth) {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    } else {
+                        currentLine += " " + words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            };
+
+            const createChart = (canvasId, type, label, labels, data, colors, isIndexAxisY = false, cutout) => {
+                const ctxElement = document.getElementById(canvasId);
+                if (!ctxElement) return;
+                if (charts[canvasId]) { charts[canvasId].destroy(); }
+                const ctx = ctxElement.getContext('2d');
+                const options = JSON.parse(JSON.stringify(commonChartOptions));
+
+                if (type === 'bar') {
+                    options.indexAxis = isIndexAxisY ? 'y' : 'x';
+                    options.scales = {
+                        x: { ticks: { color: '#073B4C' }, grid: { color: '#e0e0e0' } },
+                        y: { ticks: { color: '#073B4C' }, grid: { display: false } }
+                    };
+                }
+
+                if (type === 'doughnut') {
+                    options.cutout = cutout || '70%';
+                    options.plugins.legend = {
+                        display: true, position: 'bottom', labels: { color: '#073B4C', font: { size: 10 } }
+                    }
+                }
+
+                charts[canvasId] = new Chart(ctx, {
+                    type: type,
+                    data: {
+                        labels: labels.map(l => wrapLabel(l, 16)),
+                        datasets: [{ label, data, backgroundColor: colors }]
+                    },
+                    options: options
+                });
+            };
+
+            function initializeCharts() {
+                createChart('nutritionChart', 'doughnut', null, ['Protein (g)', 'Calo Thặng Dư (kcal)'], [165, 300], [CHART_COLORS.blue, CHART_COLORS.green]);
+                createChart('pushDayChart', 'bar', 'Tổng số lần lặp', ['Đẩy ngực tạ đòn', 'Đẩy ngực dốc lên', 'Ép ngực máy', 'Đẩy tạ qua đầu', 'Kéo cáp tay sau'], [4 * 12, 4 * 12, 3 * 15, 3 * 12, 3 * 15], [CHART_COLORS.blue, CHART_COLORS.blue, CHART_COLORS.blue, CHART_COLORS.green, CHART_COLORS.green], true);
+                createChart('pullDayChart', 'bar', 'Tổng số lần lặp', ['Hít xà / Kéo xô', 'Kéo tạ đòn', 'Kéo tạ đơn', 'Cuốn tạ đòn', 'Cuốn tạ tập trung'], [4 * 12, 4 * 12, 3 * 12, 3 * 12, 3 * 15], [CHART_COLORS.blue, CHART_COLORS.blue, CHART_COLORS.blue, CHART_COLORS.yellow, CHART_COLORS.yellow], true);
+                createChart('legDayChart', 'bar', 'Tổng số lần lặp', ['Gánh tạ', 'Đạp giá', 'Cuốn chân sau', 'Nhón bắp chân', 'Gập bụng'], [4 * 12, 4 * 15, 3 * 15, 4 * 20, 3 * 20], [CHART_COLORS.red, CHART_COLORS.red, CHART_COLORS.red, CHART_COLORS.red, CHART_COLORS.dark], true);
+                createChart('shoulderDayChart', 'bar', 'Tổng số lần lặp', ['Đẩy vai tạ đòn', 'Dang tạ đơn', 'Kéo cáp vào mặt', 'Nhún vai'], [4 * 12, 4 * 15, 3 * 20, 4 * 15], [CHART_COLORS.blue, CHART_COLORS.green, CHART_COLORS.yellow, CHART_COLORS.red], true);
+                createChart('armDayChart', 'bar', 'Tổng số lần lặp', ['Đẩy ngực tay hẹp', 'Cuốn tạ ghế dốc', 'Đá tạ ra sau', 'Cuốn tạ búa', 'Plank (giây)'], [3 * 12, 3 * 12, 3 * 15, 3 * 12, 60], [CHART_COLORS.green, CHART_COLORS.yellow, CHART_COLORS.green, CHART_COLORS.yellow, CHART_COLORS.dark], true);
+            }
+
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const target = tab.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+
+                    if (target === 'tab1' || document.querySelector(target).querySelector('canvas')) {
+                        setTimeout(initializeCharts, 0);
+                    }
+                });
+            });
+
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+                const storedState = localStorage.getItem(checkbox.id);
+                if (storedState === 'true') {
+                    checkbox.checked = true;
+                }
+
+                checkbox.addEventListener('change', (e) => {
+                    localStorage.setItem(e.target.id, e.target.checked);
+                });
+            });
+
+            // Gemini API Integration
+            const modal = document.getElementById('geminiModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalLoading = document.getElementById('modalLoading');
+            const modalContent = document.getElementById('modalContent');
+            const getAdviceBtn = document.getElementById('getAdviceBtn');
+            const getMealBtn = document.getElementById('getMealBtn');
+            const userInput = document.getElementById('userInput');
+
+            const showModal = () => modal.classList.remove('hidden');
+            const hideModal = () => modal.classList.add('hidden');
+            const showLoading = () => {
+                modalLoading.style.display = 'flex';
+                modalContent.style.display = 'none';
+            };
+            const hideLoading = () => {
+                modalLoading.style.display = 'none';
+                modalContent.style.display = 'block';
+            };
+
+            closeModalBtn.addEventListener('click', hideModal);
+
+            const callGeminiAPI = async (prompt, maxRetries = 3) => {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const result = await response.json();
+                        const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (text) {
+                            return text;
+                        } else {
+                            throw new Error('No content in response from Gemini API.');
+                        }
+                    } catch (error) {
+                        console.error(`Attempt ${i + 1} failed:`, error);
+                        if (i === maxRetries - 1) {
+                            return "Rất tiếc, đã có lỗi xảy ra khi kết nối với AI. Vui lòng thử lại sau.";
+                        }
+                        await new Promise(res => setTimeout(res, 1000 * Math.pow(2, i)));
+                    }
+                }
+            };
+
+            const formatContent = (text) => {
+                return text
+                    .replace(/### (.*?)\n/g, '<h3>$1</h3>')
+                    .replace(/\*\* \*(.*?)\* \*\*/g, '<h3>$1</h3>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>');
+            };
+
+            getAdviceBtn.addEventListener('click', async () => {
+                const userText = userInput.value.trim();
+                if (!userText) {
+                    alert('Vui lòng cho biết cảm nhận của anh hôm nay.');
+                    return;
+                }
+                modalTitle.innerText = "✨ Lời Khuyên từ AI";
+                showModal();
+                showLoading();
+
+                const prompt = `You are a motivational fitness coach. Your client is Anh Hùng, a 26-year-old male (1m78, 75kg) on an 8-week muscle-building program. Today, he says he is feeling: "${userText}". Based on this, provide a short, encouraging, and actionable piece of advice for his workout or nutrition for today. Keep the tone positive and supportive. Respond in Vietnamese.`;
+
+                const response = await callGeminiAPI(prompt);
+                modalContent.innerHTML = formatContent(response);
+                hideLoading();
+            });
+
+            getMealBtn.addEventListener('click', async () => {
+                modalTitle.innerText = "✨ Gợi Ý Bữa Ăn Giàu Protein";
+                showModal();
+                showLoading();
+
+                const prompt = `You are a helpful nutrition assistant. Generate a simple, high-protein Vietnamese meal recipe for a 26-year-old male (1m78, 75kg) who is currently focused on muscle building. The recipe should be easy to follow for a beginner cook. Format the response in Vietnamese using Markdown with headings for 'Nguyên liệu' and 'Các bước thực hiện'.`;
+
+                const response = await callGeminiAPI(prompt);
+                modalContent.innerHTML = formatContent(response);
+                hideLoading();
+            });
+
+            initializeCharts();
+        });
+    </script>
+</body>
+
+</html>
